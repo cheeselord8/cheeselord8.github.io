@@ -73,6 +73,12 @@
             >
           </li>
           <li>
+            <a href="#skill-progress" aria-label="Skill Progress"
+              ><i class="bi bi-kanban navicon" aria-hidden="true"></i
+              ><span>Skill Progress</span></a
+            >
+          </li>
+          <li>
             <a href="#resume"
               ><i class="bi bi-file-earmark-text navicon" aria-hidden="true"></i
               ><span>Resume</span></a
@@ -272,6 +278,124 @@
                   <li>Data handling</li>
                 </ul>
               </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LW10: Competency progress module -->
+      <section id="skill-progress" class="skill-progress section" aria-labelledby="skill-progress-title">
+        <div class="container section-title">
+          <span class="section-eyebrow">Competency roadmap</span>
+          <h2 id="skill-progress-title">Skill Progress</h2>
+          <p>A learning roadmap for app development, games, and applied AI.</p>
+        </div>
+
+        <div class="container">
+          <div class="progress-overview">
+            <div class="progress-panel">
+              <h3>Experience and rank</h3>
+              <dl class="progress-metrics">
+                <div>
+                  <dt>Earned XP</dt>
+                  <dd>150 XP</dd>
+                </div>
+                <div>
+                  <dt>Current level</dt>
+                  <dd>Level 3</dd>
+                </div>
+                <div>
+                  <dt>Rank</dt>
+                  <dd>Specialist</dd>
+                </div>
+              </dl>
+              <div class="progress-caption">
+                <label for="skill-xp">Level 4 · Professional</label>
+                <span>150 / 300 XP</span>
+              </div>
+              <progress class="xp-progress" id="skill-xp" value="150" max="300">50%</progress>
+              <p class="progress-note">150 XP to the next level. All six skills are worth 380 XP.</p>
+            </div>
+
+            <div class="progress-panel">
+              <h3>Skill statistics</h3>
+              <dl class="progress-metrics">
+                <div>
+                  <dt>Total skills</dt>
+                  <dd>6</dd>
+                </div>
+                <div>
+                  <dt>Completed</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>Completion</dt>
+                  <dd>33%</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <h3 class="kanban-title">Skill Kanban</h3>
+          <div class="skill-kanban">
+            <div class="kanban-lane kanban-planned">
+              <h4><i class="bi bi-calendar3" aria-hidden="true"></i> Planned</h4>
+              <ul>
+                <li class="kanban-card">
+                  <h5>Procedural level design</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">Planned</span>
+                    <span class="kanban-xp">40 XP</span>
+                  </div>
+                </li>
+                <li class="kanban-card">
+                  <h5>Automated playtesting</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">Planned</span>
+                    <span class="kanban-xp">45 XP</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="kanban-lane kanban-in-progress">
+              <h4><i class="bi bi-arrow-repeat" aria-hidden="true"></i> In Progress</h4>
+              <ul>
+                <li class="kanban-card">
+                  <h5>NPC behavior design</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">In Progress</span>
+                    <span class="kanban-xp">70 XP</span>
+                  </div>
+                </li>
+                <li class="kanban-card">
+                  <h5>AI feature integration</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">In Progress</span>
+                    <span class="kanban-xp">75 XP</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="kanban-lane kanban-completed">
+              <h4><i class="bi bi-check2-circle" aria-hidden="true"></i> Completed</h4>
+              <ul>
+                <li class="kanban-card">
+                  <h5>Responsive app interfaces</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">Completed</span>
+                    <span class="kanban-xp">70 XP</span>
+                  </div>
+                </li>
+                <li class="kanban-card">
+                  <h5>Unity gameplay scripting</h5>
+                  <div class="kanban-details">
+                    <span class="kanban-status">Completed</span>
+                    <span class="kanban-xp">80 XP</span>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
