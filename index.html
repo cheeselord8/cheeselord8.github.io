@@ -103,6 +103,12 @@
             >
           </li>
           <li>
+            <a href="#contact" aria-label="Contact"
+              ><i class="bi bi-envelope navicon" aria-hidden="true"></i
+              ><span>Contact</span></a
+            >
+          </li>
+          <li>
             <a
               href="https://github.com/cheeselord8"
               target="_blank"
@@ -283,7 +289,7 @@
         </div>
       </section>
 
-      <!-- LW10: Competency progress module -->
+      <!-- LW10/LW12: Competency progress module -->
       <section id="skill-progress" class="skill-progress section" aria-labelledby="skill-progress-title">
         <div class="container section-title">
           <span class="section-eyebrow">Competency roadmap</span>
@@ -298,23 +304,23 @@
               <dl class="progress-metrics">
                 <div>
                   <dt>Earned XP</dt>
-                  <dd>150 XP</dd>
+                  <dd id="skill-earned-xp">—</dd>
                 </div>
                 <div>
                   <dt>Current level</dt>
-                  <dd>Level 3</dd>
+                  <dd id="skill-level">—</dd>
                 </div>
                 <div>
                   <dt>Rank</dt>
-                  <dd>Specialist</dd>
+                  <dd id="skill-rank">—</dd>
                 </div>
               </dl>
               <div class="progress-caption">
-                <label for="skill-xp">Level 4 · Professional</label>
-                <span>150 / 300 XP</span>
+                <label for="skill-xp" id="skill-xp-label">Progress to the next level</label>
+                <span id="skill-xp-percent"></span>
               </div>
-              <progress class="xp-progress" id="skill-xp" value="150" max="300">50%</progress>
-              <p class="progress-note">150 XP to the next level. All six skills are worth 380 XP.</p>
+              <progress class="xp-progress" id="skill-xp" value="0" max="100" aria-describedby="skill-xp-note">0%</progress>
+              <p class="progress-note" id="skill-xp-note"></p>
             </div>
 
             <div class="progress-panel">
@@ -322,82 +328,55 @@
               <dl class="progress-metrics">
                 <div>
                   <dt>Total skills</dt>
-                  <dd>6</dd>
+                  <dd id="skill-count">—</dd>
                 </div>
                 <div>
                   <dt>Completed</dt>
-                  <dd>2</dd>
+                  <dd id="skill-completed-count">—</dd>
                 </div>
                 <div>
                   <dt>Completion</dt>
-                  <dd>33%</dd>
+                  <dd id="skill-completion-rate">—</dd>
                 </div>
               </dl>
+              <p class="progress-note" id="skill-total-available"></p>
             </div>
           </div>
 
           <h3 class="kanban-title">Skill Kanban</h3>
-          <div class="skill-kanban">
+          <p class="kanban-help">Change a skill’s status to move it. Only completed skills count toward earned XP.</p>
+          <div class="skill-kanban" id="skill-kanban">
             <div class="kanban-lane kanban-planned">
-              <h4><i class="bi bi-calendar3" aria-hidden="true"></i> Planned</h4>
-              <ul>
-                <li class="kanban-card">
-                  <h5>Procedural level design</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">Planned</span>
-                    <span class="kanban-xp">40 XP</span>
-                  </div>
-                </li>
-                <li class="kanban-card">
-                  <h5>Automated playtesting</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">Planned</span>
-                    <span class="kanban-xp">45 XP</span>
-                  </div>
-                </li>
-              </ul>
+              <h4 id="kanban-planned-heading"><i class="bi bi-calendar3" aria-hidden="true"></i> Planned</h4>
+              <ul data-status="Planned" aria-labelledby="kanban-planned-heading"></ul>
             </div>
 
             <div class="kanban-lane kanban-in-progress">
-              <h4><i class="bi bi-arrow-repeat" aria-hidden="true"></i> In Progress</h4>
-              <ul>
-                <li class="kanban-card">
-                  <h5>NPC behavior design</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">In Progress</span>
-                    <span class="kanban-xp">70 XP</span>
-                  </div>
-                </li>
-                <li class="kanban-card">
-                  <h5>AI feature integration</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">In Progress</span>
-                    <span class="kanban-xp">75 XP</span>
-                  </div>
-                </li>
-              </ul>
+              <h4 id="kanban-in-progress-heading"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> In Progress</h4>
+              <ul data-status="In Progress" aria-labelledby="kanban-in-progress-heading"></ul>
             </div>
 
             <div class="kanban-lane kanban-completed">
-              <h4><i class="bi bi-check2-circle" aria-hidden="true"></i> Completed</h4>
-              <ul>
-                <li class="kanban-card">
-                  <h5>Responsive app interfaces</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">Completed</span>
-                    <span class="kanban-xp">70 XP</span>
-                  </div>
-                </li>
-                <li class="kanban-card">
-                  <h5>Unity gameplay scripting</h5>
-                  <div class="kanban-details">
-                    <span class="kanban-status">Completed</span>
-                    <span class="kanban-xp">80 XP</span>
-                  </div>
-                </li>
-              </ul>
+              <h4 id="kanban-completed-heading"><i class="bi bi-check2-circle" aria-hidden="true"></i> Completed</h4>
+              <ul data-status="Completed" aria-labelledby="kanban-completed-heading"></ul>
             </div>
           </div>
+
+          <template id="skill-card-template">
+            <li class="kanban-card">
+              <div class="kanban-details">
+                <h5></h5>
+                <span class="kanban-xp"></span>
+              </div>
+              <label class="kanban-status-control">
+                <span>Status<span class="visually-hidden kanban-skill-label"></span></span>
+                <select class="form-select kanban-status-select"></select>
+              </label>
+            </li>
+          </template>
+          <p class="visually-hidden" id="skill-update-status" role="status"></p>
+          <p class="progress-note" id="skill-storage-warning" hidden>Browser storage is unavailable. Changes last until the page is reloaded.</p>
+          <noscript><p class="progress-note">Enable JavaScript to view and update the skill board.</p></noscript>
         </div>
       </section>
 
@@ -770,6 +749,92 @@
           </div>
         </div>
       </section>
+      <!-- LW11: Contact form and local feedback results -->
+      <section id="contact" class="contact-section section" aria-labelledby="contact-title">
+        <div class="container section-title">
+          <h2 id="contact-title">Contact</h2>
+          <p>Try the feedback form with sample details. Results appear on this page and in the browser console.</p>
+        </div>
+
+        <div class="container">
+          <form id="cv-contact-form" class="cv-contact-form" method="post" autocomplete="off" novalidate>
+            <div class="contact-form-layout">
+              <fieldset>
+                <legend>Contact details</legend>
+                <div class="contact-fields">
+                  <div class="contact-field">
+                    <label for="contact-first-name">First name</label>
+                    <input class="form-control" id="contact-first-name" name="firstName" required maxlength="80" aria-describedby="contact-first-name-error">
+                    <span class="contact-error" id="contact-first-name-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="contact-last-name">Last name</label>
+                    <input class="form-control" id="contact-last-name" name="lastName" required maxlength="80" aria-describedby="contact-last-name-error">
+                    <span class="contact-error" id="contact-last-name-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="contact-email">Email address</label>
+                    <input class="form-control" type="email" id="contact-email" name="email" required maxlength="254" aria-describedby="contact-email-error">
+                    <span class="contact-error" id="contact-email-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="contact-phone">Phone number</label>
+                    <input class="form-control" type="tel" inputmode="numeric" id="contact-phone" name="phone" placeholder="+370 6xx xxxxx" required aria-describedby="contact-phone-error">
+                    <span class="contact-error" id="contact-phone-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="contact-field contact-address">
+                    <label for="contact-address">Address</label>
+                    <input class="form-control" id="contact-address" name="address" required maxlength="240" aria-describedby="contact-address-error">
+                    <span class="contact-error" id="contact-address-error" aria-live="polite"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="contact-ratings" aria-describedby="rating-scale">
+                <legend>Rate the website</legend>
+                <p id="rating-scale">Use a scale from 1 (lowest) to 10 (highest).</p>
+
+                <div class="contact-rating">
+                  <label for="rating-clarity">How clear is the CV content?</label>
+                  <input class="form-control" type="number" inputmode="numeric" id="rating-clarity" name="clarity" min="1" max="10" step="1" required aria-describedby="rating-clarity-error">
+                  <span class="contact-error" id="rating-clarity-error" aria-live="polite"></span>
+                </div>
+
+                <div class="contact-rating">
+                  <label for="rating-navigation">How easy is it to navigate?</label>
+                  <input class="form-control" type="number" inputmode="numeric" id="rating-navigation" name="navigation" min="1" max="10" step="1" required aria-describedby="rating-navigation-error">
+                  <span class="contact-error" id="rating-navigation-error" aria-live="polite"></span>
+                </div>
+
+                <div class="contact-rating">
+                  <label for="rating-projects">How useful are the work samples?</label>
+                  <input class="form-control" type="number" inputmode="numeric" id="rating-projects" name="projects" min="1" max="10" step="1" required aria-describedby="rating-projects-error">
+                  <span class="contact-error" id="rating-projects-error" aria-live="polite"></span>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="contact-actions">
+              <button class="btn contact-submit" type="submit" disabled>Submit feedback</button>
+              <button class="btn contact-clear" type="reset">Clear form</button>
+              <span class="contact-action-note">All fields are required.</span>
+            </div>
+          </form>
+
+          <noscript><p class="progress-note">Enable JavaScript to use the feedback form.</p></noscript>
+          <p id="contact-status" class="visually-hidden" role="status"></p>
+          <section id="contact-results" class="contact-results" aria-labelledby="contact-results-title" hidden>
+            <h3 id="contact-results-title">Submitted feedback</h3>
+            <dl id="contact-values"></dl>
+            <h4>Average rating</h4>
+            <p id="contact-average"></p>
+          </section>
+        </div>
+      </section>
     </main>
 
     <footer id="footer" class="footer position-relative">
@@ -826,5 +891,6 @@
     <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/custom.js"></script>
   </body>
 </html>

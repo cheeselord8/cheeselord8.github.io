@@ -918,6 +918,12 @@ p {
 
 .kanban-title {
   margin-top: 1.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.kanban-help {
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
 }
 
 .kanban-lane {
@@ -972,7 +978,8 @@ p {
 }
 
 .kanban-card h5 {
-  margin: 0 0 0.55rem;
+  flex: 1 1 8rem;
+  margin: 0;
   color: #30384f;
   font-size: 0.95rem;
   letter-spacing: 0;
@@ -984,16 +991,46 @@ p {
   font-weight: 600;
 }
 
-.kanban-status {
+.kanban-xp {
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   background: var(--lane-chip);
-  color: var(--lane-ink);
-}
-
-.kanban-xp {
   color: #302657;
   white-space: nowrap;
+}
+
+/* LW12: Status picker for the generated skill cards */
+.kanban-status-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  color: var(--lane-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.kanban-status-select {
+  min-height: 2.4rem;
+  border-color: var(--lane-chip);
+  border-radius: 8px;
+  background-color: var(--lane-bg);
+  color: var(--lane-ink);
+  font-size: inherit;
+}
+
+.kanban-status-select:focus {
+  border-color: var(--lane-accent);
+  box-shadow: 0 0 0 0.15rem var(--lane-chip);
+}
+
+.kanban-empty {
+  padding: 0.85rem;
+  border: 1px dashed var(--lane-accent);
+  border-radius: 12px;
+  color: var(--lane-ink);
+  font-size: 0.8rem;
 }
 
 @media (min-width: 768px) {
@@ -1060,5 +1097,188 @@ p {
   #about .section-title::before,
   #about .section-title::after {
     animation: none;
+  }
+}
+
+/* LW11: Contact form, validation messages, and results */
+#contact .section-title {
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.cv-contact-form,
+.contact-results {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #e1ddf2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(45, 36, 87, 0.06);
+}
+
+.contact-form-layout,
+.contact-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.cv-contact-form fieldset {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #e9e5f6;
+  border-radius: 14px;
+  background: #faf9ff;
+}
+
+.cv-contact-form legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.35rem;
+  color: #302657;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.contact-field label,
+.contact-rating label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #344058;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cv-contact-form .form-control {
+  min-height: 2.75rem;
+  border-color: #cbc4e0;
+  border-radius: 9px;
+}
+
+.cv-contact-form .form-control:focus {
+  border-color: #6554dd;
+  box-shadow: 0 0 0 0.2rem #e6e1ff;
+}
+
+.cv-contact-form .form-control[aria-invalid="true"] {
+  border-color: #bd3246;
+}
+
+.contact-error {
+  display: block;
+  color: #a32637;
+  font-size: 0.78rem;
+}
+
+.contact-error:not(:empty) {
+  margin-top: 0.3rem;
+}
+
+.contact-ratings p {
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+}
+
+.contact-rating {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.65rem;
+  align-items: center;
+  column-gap: 0.65rem;
+  margin-bottom: 0.6rem;
+}
+
+.contact-rating label {
+  margin-bottom: 0;
+}
+
+.contact-rating .contact-error {
+  grid-column: 1 / -1;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.main .contact-submit {
+  color: #fff;
+  background: #5744d1;
+}
+
+.main .contact-submit:hover,
+.main .contact-submit:active {
+  color: #fff;
+  background: #4433af;
+}
+
+.main .contact-submit:disabled {
+  color: #58516d;
+  background: #e8e4f6;
+  opacity: 1;
+}
+
+.main .contact-clear {
+  color: #47368e;
+  border-color: #cec4ef;
+  background: #fff;
+}
+
+.main .contact-clear:hover,
+.main .contact-clear:active {
+  background: #f1edfc;
+}
+
+.contact-action-note {
+  color: #586174;
+  font-size: 0.8rem;
+}
+
+.contact-results {
+  margin-top: 1.25rem;
+}
+
+.contact-results dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-results dt,
+.contact-results dd {
+  display: inline;
+}
+
+.contact-results dd {
+  margin: 0 0 0 0.35em;
+}
+
+.contact-results h4 {
+  font-size: 1rem;
+}
+
+#contact-average {
+  margin: 0;
+  color: #47368e;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 576px) {
+  .contact-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-address {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  .contact-form-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }
